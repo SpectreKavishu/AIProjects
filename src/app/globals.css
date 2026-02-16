@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Cosmic Palette */
+  --color-cosmic-950: #050508;
+  --color-cosmic-900: #0b0c15;
+  --color-cosmic-800: #151725;
+  --color-cosmic-700: #23263a;
+  --color-cosmic-600: #363b58;
+  --color-cosmic-500: #555b85;
+  --color-cosmic-400: #7a81a8;
+  --color-cosmic-300: #a3a9cb;
+  --color-cosmic-200: #d0d4e6;
+  --color-cosmic-100: #e8ebf5;
+  --color-cosmic-50: #f7f8fc;
+
+  /* Alien Accents */
+  --color-alien-green: #00ff9d;
+  --color-alien-purple: #bd00ff;
+  --color-alien-blue: #00f0ff;
+
+  --animate-spin-slow: spin 3s linear infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #050508; /* cosmic-950 */
+  --foreground: #e8ebf5; /* cosmic-100 */
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  background-image: 
+    radial-gradient(circle at 50% 0%, #151725 0%, transparent 70%),
+    radial-gradient(circle at 80% 20%, rgba(189, 0, 255, 0.05) 0%, transparent 30%);
+  min-height: 100vh;
+}
+
+/* Utilities for stars effect */
+.stars {
+  background-image: 
+    radial-gradient(1px 1px at 10% 10%, #fff 1px, transparent 0),
+    radial-gradient(1px 1px at 20% 20%, #fff 1px, transparent 0),
+    radial-gradient(1px 1px at 30% 30%, #fff 1px, transparent 0),
+    radial-gradient(1px 1px at 40% 40%, #fff 1px, transparent 0),
+    radial-gradient(1px 1px at 50% 50%, #fff 1px, transparent 0);
+  background-size: 550px 550px;
+  opacity: 0.3;
 }
